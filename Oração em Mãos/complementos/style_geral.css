@@ -1,0 +1,87 @@
+body{
+    background-color: darkred;
+    font-family: arial;
+
+    width: 100%;
+    height: min-content;
+
+    margin: 0;
+}
+
+main{
+    margin: 30px;
+}
+
+
+
+
+header{
+    display: flex;
+    flex-direction: column-reverse;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+
+    padding: 2%;
+    background: forestgreen;
+}
+
+header div{
+
+    font-family: arial;
+    font-size: 23px;
+    font-weight: 600;
+    color: gainsboro;
+}
+
+header button{
+    position: absolute;
+    align-self: start;
+    margin: 0;
+}
+
+
+
+#elemento_secundario, main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+
+main section button, #elemento_secundario{
+    border-radius: 10px;
+}
+
+
+
+
+
+#elemento_secundario{
+    display: none;
+    flex-direction: column;
+    padding: 20px;   
+    width: 45%;
+    min-height: 30%;
+
+    font-size: 98%;
+    text-indent: 15px;
+
+    background: gainsboro;
+    border: orange 4px solid;
+}
+
+#elemento_secundario p{
+    align-self: start;
+    margin: 3px;
+}
+
+
+
+@media (max-width: 500px) and (max-height: 980px){
+    #elemento_secundario{
+        width: 80%;
+    }   
+}

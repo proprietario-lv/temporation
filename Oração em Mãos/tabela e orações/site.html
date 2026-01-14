@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="./all_oração.js"></script>
+    <link rel="stylesheet" href="../complementos/style_geral.css">
+    <link rel="stylesheet" href="./style.css">
+    <title>Oração em Mãos</title>
+
+    <script src="../complementos/script_geral.js"></script>
+
+    <script>
+
+        function add_linha(oração, indice){
+            //O parâmetro "número" vai servir como identificador da linha.
+            /*Com ele é que podemos adicionar o evento de ir para a oração que ela representa*/
+            let infors = ["nome", "descrição"];
+            let linha = `<tr onclick="oraçãoNaPagina.add('${orações[indice].texto}');" class="linhaDeOração">`;
+            
+            
+            /*Os atributos que os elementos de infors representam,
+            fará com que os dados de "oração" (um elemento do array 
+            "orações") seja colocados em cada celula de uma linha.*/ 
+            for(e of infors)
+                linha += `<td>${oração[e]}</td>`;
+            
+
+
+            linha += "</tr>"; //para finalizar, fechar a tag "<tr>" (tag de linha)
+            
+            return linha; //Como retorno: a linha.
+        }
+        
+
+
+
+        
+    </script>
+
+    
+</head>
+<body>
+    <header>
+        <div>Oração em Mãos</div>
+        <button style="display: none;" onclick="oraçãoNaPagina.exit()"><-</button>
+    </header>
+
+
+    <main id="elemento_primario" style="height:max-content">
+        <table>
+            <script>             
+
+                let forTable = "";
+                for(i in orações){
+                    forTable += add_linha(orações[i], i)
+                }
+
+                document.write(forTable);
+            </script>
+        </table>
+    </main>
+
+    <main>
+        <section id="elemento_secundario">
+            
+        </section>
+    </main>
+</body>
+</html>

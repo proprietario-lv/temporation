@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../complementos/style_geral.css">
+    <link rel="stylesheet" href="./style.css">
+    <title>Oração em Mãos</title>
+
+    <script src="./mistérios.js"></script>
+    <script src="../tabela e orações/all_oração.js"></script>
+    <script src="../complementos/script_geral.js"></script>
+</head>
+
+<body>
+    <header>
+        <div>Oração em Mãos</div>
+        <button style="display: none;" onclick="oraçãoNaPagina.exit()"><-</button>
+    </header>
+    
+
+    <main id="elemento_primario">        
+        <section>
+            <h2>Introdução</h2>
+
+            <p>
+                Rezar o Santo Terço é uma prática essencial para um fiel Católico. Com o Terço, podemos mergulhar
+                nos mistérios e nós aproximarmos mais de Deus e de Nossa Mãe. Quem pratica o Santo Terço, expressa e 
+                aumenta sua fé Católica; cria em sua vida uma fonte de graça que o Espírito Santo sempre estará presente.
+            </p>
+
+            <p>
+                É através dos mistérios que acompanhamos e meditamos os principais acontecimentos da vida de Cristo.
+                A reza do Terço é uma parte do Rosário. No Rosário, são meditados 5 mistérios. Já na reza do Terço, 
+                são esses mesmos 5 mistérios, porém separados de acordo com o dia da semana.
+            </p>
+        </section>
+
+        <section>
+            <h2>Índice Santo Terço</h2>
+            <ul>
+                <li id="li_index_0">Como rezar</li>
+                <li id="li_index_1">Mistérios</li>
+            </ul>
+            
+            <script>
+                let all_href = ["#tutorial_SantoTerço", "#Mistério"];
+                
+                for(let i in all_href){
+                    document.querySelector("#li_index_"+i).addEventListener("click", () => window.location.href = all_href[i]);
+                }
+            </script>
+        </section>
+
+        <section>
+            <h2>Como rezar</h2>
+            <div class="caixote_tutorial">
+                <h3 style="margin-bottom: 2px;">Tenha em mente essas orações</h3>
+                <a id="a_index_0">Credo</a>
+                <a id="a_index_1">Glória ao Pai</a>
+                <a id="a_index_2">Ave Maria</a>
+                <a id="a_index_3">Pai Nosso</a>
+                <a id="a_index_4">Salve Rainha</a>
+
+                <script>
+
+                    all_href = [orações[5], orações[2], orações[1], orações[0], orações[6]];
+
+                    for(let i in all_href)
+                        document.querySelector("#a_index_"+i).addEventListener("click", () => oraçãoNaPagina.add(all_href[i].texto))
+                </script>
+            </div>
+
+            <div class="caixote_tutorial">    
+                <h3 style="margin-bottom: 0px">Os Mistérios e seus Episódios</h3>
+                <p>
+                    Tendo como base o Rosário, o Terço possui mistérios. São eles: Gloriosos; 
+                    Dolorosos; Luminosos; e Gozosos. Dependendo do dia, é um mistério.
+                </p>
+                <p>
+                    Em um mistério, são encontrados 5 episódios. Episódios são histórias dos 
+                    acontecimentos da vida de Cristo e Maria que podemos meditar.
+                </p>
+            </div>
+
+            <div class="caixote_tutorial">
+                <h3 style="margin-bottom: 0px">Iniciando</h3>
+                <p>
+                    O Santo Terço se inicia na peça da cruz com um Credo. 
+                    Depois, na primeira bolinha, se reza o Pai Nosso. Em seguida: 
+                    para cada bolinha, uma Ave Maria (3 vezes). E, para finalizar o 
+                    ínicio, um Pai Nosso.
+                </p>
+            </div>
+
+            <div class="caixote_tutorial">
+                <h3 style="margin-bottom: 0px">Meditação dos Episódios</h3>
+                <p>
+                    Agora começa o 1º episódio do Mistério do dia. Quando chega nesse 
+                    momento, a ordem é a seguinte: rezar o Glória ao Pai; conhecer e meditar 
+                    o episódio; e rezar o Pai Nosso. Depois, 10 Ave Marias são rezadas.
+                </p>
+                <p>
+                    O mesmo princípio se aplica para todos os outros episódios: Glória ao Pai, 
+                    meditar o episódio e Pai Nosso; em seguida, 10 Ave Marias.
+                </p>
+                <p>
+                    Quando o 5º episódio for concluído, um Glória ao Pai é rezado junto com uma Salve Rainha.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <main>
+        <section id="elemento_secundario">
+
+        </section>
+    </main>
+</body>
+</html>

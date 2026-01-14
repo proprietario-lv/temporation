@@ -1,0 +1,47 @@
+
+
+#elemento_primario{
+    background-color: gainsboro;
+    cursor: default;
+    padding: 30px;
+    
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+main, section{  
+    border-radius: 10px;
+}
+
+section{    
+    width: 100%;
+    padding: 0px 15px 0px 15px;
+    border-top: solid black 1px;
+    border-bottom: solid black 1px;
+}
+
+
+section p{
+    text-indent: 10px;
+    margin: 4px;
+}
+
+section h2{
+    margin: 2px;
+    text-indent: 20px;
+}
+
+section ul li{
+    font-size: 18px;
+    font-weight: 500;
+}
+
+section a{
+    text-indent: 10px;
+    color: -webkit-link;
+    text-decoration: underline;
+    display: block;
+    margin: 3px;
+    cursor: pointer;
+}

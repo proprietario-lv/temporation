@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oração em Mãos</title>
+    <link rel="icon" href="https://images.vexels.com/media/users/3/154270/isolated/preview/eae7ba0ad1c60bceb35cdcdcc02049bd-icone-de-cruz-crista.png">
+    <link rel="stylesheet" href="./complementos/style_geral.css"> 
+
+
+            <!-- CSS para página principal -->
+    <style>
+        main{
+            flex-direction: column;
+        }
+
+        main section{
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+
+        main section button{
+            margin: 0px;
+            width: 320px;
+            height: 90px;
+            
+            border: solid 3px white;
+            background-color: orange;
+            
+            font-size: 30px;
+            font-weight: 500;
+        }
+
+
+
+        @media (max-width: 500px) and (max-height: 980px){
+            main section button{
+                width: 200px;
+                height: 85px;
+            }
+        }
+
+    </style>
+
+<script>
+                    /*Definir o que for de principal do app.*/
+//=========================================================================================//
+        
+        let Página, 
+        pM, btnVoltar;
+
+        function definir_pM(){
+            pM = document.querySelector("#estrutura_página").innerHTML;
+            pM = pM.replaceAll("\n", "").replaceAll("   ", "");
+        }
+
+        function páginaMain (){
+            btnVoltar.style.display = "none";
+            return pM;
+        }
+
+
+
+        //Mecanismo do botão de voltar
+        let histórico_forVoltar = [];
+        
+        function f_btnVoltar(){
+
+            //Procurar saber quem é o ultimo elemento do array.
+            //Isso será util para antecipar linhas de comando caso precise.
+            let k = histórico_forVoltar.length -1;
+            let ultimoEl = histórico_forVoltar[k];
+
+            /*Caso o último elemento for a tabela de orações, a função de 
+            adicionar o evento de click nas linha da tabela será executada.*/
+            if(ultimoEl.includes('<table id="tabelaOrações">'))
+                setTimeout(() => add_EventListener_nasOrações(), 1000);
+
+            //Se o último elemento for a página principal, o display será "none"
+            if(ultimoEl == pM)
+                btnVoltar.style.display = "none";
+
+            //Caso for a página do Santo Terço
+            if(ultimoEl.includes('<main id="página_STerço">'))
+                setTimeout(() => {add_EventListener_noIndice(); add_EventListener_nosCaixotes()}, 1000);
+            
+            //Para a página atual ser modificada:
+            //O último será usado na estrutura e descartado logo em seguida.
+            Página.innerHTML = histórico_forVoltar.pop();
+        }
+
+        
+    
+                     /*Conteúdo para a página inicial do Santo Terço*/
+//=========================================================================================//
+        let página, partes = [];
+
+        //Criação de um novo elemento
+        //A página será organizada em partes
+        //Um conteudo será escrito e enviado para uma parte
+        function newElement(texto, destino){
+            t = texto.replaceAll("\n", "")
+                    .replaceAll("           ", "");
+
+            destino.push(t);
+        }
+
+
+
+
+        function add_EventListener_nosCaixotes(){
+            const titulo_on = `background: cyan; border-bottom: none; margin-bottom: 0; border-radius: 12px 12px 0 0;`;
+
+            for(let i = 1; i <= 4; i+=1){
+                document.getElementById("caixote_misterio-"+i).addEventListener("click", () => {
+                    for(e of document.getElementsByClassName("caixote_conteudo")) e.style = "display: none;";
+                    for(e of document.querySelectorAll(".caixote_misterio h3")) e.style = "background: darkorchid;" 
+
+                    document.getElementById("caixote_conteudo="+i).style = "display: block; ";
+                    document.querySelector(`#caixote_misterio-${i} h3`).style = titulo_on;
+                })
+            }
+        }
+
+
+
+
+        //==================== Caixa dos Mistérios ===========================//
+            partes[3] = [];
+
+            //Caixa geral que contém todos os mistérios
+            let caixa_misteriosa = "<h2 id='Mistérios'>Mistérios</h2><section id='caixa_misteriosa'>";
+
+
+            //Caixote que tem um mistério completo
+            function caixote_misterio(id, titulo, conteudo, dia){
+                return (`
+                    <div class="caixote_misterio" id="caixote_misterio-${id}">
+                         
+                            <h3>${titulo}</h3>
+                        
+                        <div class="caixote_conteudo" id="caixote_conteudo=${id}">
+                            <h4>${dia}</h4>
+                            ${conteudo}
+                        </div>
+
+                    </div>
+                `);
+            }
+
+
+            
+            function ep_forCaixote(n, ep){
+                return `<p><b>${n}º. </b>${ep}</p>`;
+            }
+
+
+            let aux_conteudo = [], aux_i, ep;
+        
+            aux_conteudo[0] = "";
+            for(i in mistérios.gozosos.eps){
+                aux_i = Number(i);
+                ep = mistérios.gozosos.eps[aux_i];
+                aux_conteudo[0] += ep_forCaixote(aux_i+1, ep);
+            }
+
+            aux_conteudo[1] = "";
+            for(i in mistérios.luminosos.eps){
+                aux_i = Number(i);
+                ep = mistérios.luminosos.eps[aux_i];
+                aux_conteudo[1] += ep_forCaixote(aux_i+1, ep);
+            }
+
+            aux_conteudo[2] = "";
+            for(i in mistérios.dolorosos.eps){
+                aux_i = Number(i);
+                ep = mistérios.dolorosos.eps[aux_i];
+                aux_conteudo[2] += ep_forCaixote(aux_i+1, ep);
+            }
+
+            aux_conteudo[3] = "";
+            for(i in mistérios.gloriosos.eps){
+                aux_i = Number(i);
+                ep = mistérios.gloriosos.eps[aux_i];
+                aux_conteudo[3] += ep_forCaixote(aux_i+1, ep);
+            }
+
+            
+
+
+
+            caixa_misteriosa += (
+                caixote_misterio(1, "Gozosos", aux_conteudo[0], mistérios.gozosos.dia)+
+                caixote_misterio(2, "Luminosos", aux_conteudo[1], mistérios.luminosos.dia)+
+                caixote_misterio(3, "Dolorosos", aux_conteudo[2], mistérios.dolorosos.dia)+
+                caixote_misterio(4, "Gloriosos", aux_conteudo[3], mistérios.gloriosos.dia)+"</div>"
+            );
+
+            página += "<section class='caixa_for_STerço'>"+caixa_misteriosa+"</section></section>";
+
+
+
+
+        //==================== Retorna a página já feita! ===========================//
+            return `<main id="página_STerço">${página}</main>`;
+        
+
+
+
+        
+
+    </script>
+
+
+    <style>
+       
+
+        
+
+        
+
+        
+
+
+        @media (max-width: 500px) and (max-height: 980px){
+            #página_STerço{
+                margin-top: -10px;
+                padding: 10px;
+            } 
+            
+            .caixa_for_STerço{
+                padding: 5px;
+            }
+
+            ul{
+                margin: 0px;    
+            }
+
+            #página_STerço h2, #página_STerço p{
+                margin: 4px;
+            }
+        }
+
+
+        .caixote_conteudo{
+            padding: 5px;
+            background: cyan;
+            color: darkblue;
+            border: 2px solid black;
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+            cursor: default;
+            display: none;
+        }
+
+
+
+        #caixa_misteriosa{
+            margin: 10px;
+            padding: 12px;
+            max-width: 60%;
+            height: 10%;
+            background: white;
+            border-radius: 20px;
+        }
+
+        .caixote_misterio{
+            display: inline;
+        }
+
+        .caixote_misterio h3{
+            background: darkorchid;
+            color: darkblue;
+            border: 2px black solid;
+            border-radius: 12px;
+            padding: 5px 0 5px 10px;
+        }
+
+        .caixote_misterio h4{
+            margin: 0 0 0 15px;
+        }
+
+        
+    </style>
+
+
+
+                        <!-- linhas de código principal e geral -->
+    <!-- ======================================================================================= -->
+    <script>
+        onload = () => {
+            btnVoltar = document.querySelector("#btn_voltar");
+            Página = document.querySelector("#estrutura_página");
+            definir_pM();
+        }
+    </script>
+
+</head>
+
+    <body>
+        <header>
+            <div>Oração em Mãos</div>
+        </header>
+
+        
+        <main>
+            <section>
+                <button onclick="window.location.href='./Terço e seus conteúdos/site.html'">Santo Terço</button>
+                <button onclick="window.location.href='./tabela e orações/site.html'">Orações</button>
+            </section>
+        </main>
+
+    </body>
+</html>
